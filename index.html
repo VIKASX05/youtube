@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Modern Auth</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 min-h-screen font-sans">
+    <div class="flex flex-col min-h-screen">
+        <!-- Navigation -->
+        <nav class="bg-white shadow-sm">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between h-16">
+                    <div class="flex">
+                        <div class="flex-shrink-0 flex items-center">
+                            <svg class="h-8 w-8 text-indigo-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                            </svg>
+                            <span class="ml-2 text-xl font-semibold text-gray-900">ModernAuth</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center">
+                        <div class="ml-3 relative">
+                            <div>
+                                <button id="user-menu-button" class="max-w-xs bg-white flex items-center text-sm rounded-full focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                                    <span class="sr-only">Open user menu</span>
+                                    <span class="inline-block h-8 w-8 rounded-full overflow-hidden bg-gray-100">
+                                        <svg class="h-full w-full text-gray-400" fill="currentColor" viewBox="0 0 24 24">
+                                            <path d="M24 20.993V24h-4.856c-.828 0-1.568-.395-2.118-1.007-1.26-.99-2.117-2.65-2.117-4.09 0-.289-.029-.573-.085-.85h4.795c-.056 1.179-.43 2.155-1.056 2.741-.081.07-.187.109-.309.109H8.5v-.75c0-1.23.492-2.455 1.344-3.334C10.131 15.001 12.117 14 14.5 14c.71 0 1.386.086 2.008.242.6 1.558 1.575 2.668 2.802 3.265.02.005.04.01.061.01H4.854A10.025 10.025 0 002 19.589V24h4.008v-2.993h17.992z" />
+                                        </svg>
+                                    </span>
+                                </button>
+                            </div>
+                        </div>
+                        <button id="logoutButton"
+                                class="ml-4 inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                            Logout
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="flex-1">
+            <div class="max-w-7xl mx-auto py-6 sm:px-6 lg:px-8">
+                <div class="px-4 py-6 sm:px-0">
+                    <div class="border-4 border-dashed border-gray-200 rounded-lg h-96 flex items-center justify-center">
+                        <div class="text-center">
+                            <svg class="mx-auto h-12 w-12 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 13h6m-3-3v6m5 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                            </svg>
+                            <h3 class="mt-2 text-sm font-medium text-gray-900">Welcome to your dashboard</h3>
+                            <p class="mt-1 text-sm text-gray-500" id="welcomeMessage">You're successfully logged in!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Check authentication status
+        document.addEventListener('DOMContentLoaded', function() {
+            const isAuthenticated = localStorage.getItem('isAuthenticated');
+            const userName = localStorage.getItem('userName');
+            const userEmail = localStorage.getItem('userEmail');
+
+            if (!isAuthenticated) {
+                // Redirect to login if not authenticated
+                window.location.href = 'index.html';
+            } else {
+                // Update welcome message
+                const welcomeMessage = document.getElementById('welcomeMessage');
+                if (userName) {
+                    welcomeMessage.textContent = `Welcome back, ${userName}!`;
+                } else if (userEmail) {
+                    welcomeMessage.textContent = `Welcome back, ${userEmail}!`;
+                }
+            }
+
+            // Logout functionality
+            document.getElementById('logoutButton').addEventListener('click', function() {
+                // Clear authentication state
+                localStorage.removeItem('isAuthenticated');
+                localStorage.removeItem('userName');
+                localStorage.removeItem('userEmail');
+
+                // Redirect to login page
+                window.location.href = 'index.html';
+            });
+        });
+    </script>
+</body>
+</html>

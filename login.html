@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+  <title>Login • AuthDemo</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="icon" href="favicon.svg" />
+</head>
+<body class="min-h-screen bg-gradient-to-tr from-sky-100 to-indigo-200 flex items-center justify-center">
+  <!-- Card -->
+  <section class="w-full max-w-md bg-white/70 backdrop-blur-sm rounded-xl shadow-lg p-8">
+    <h1 class="text-3xl font-semibold text-indigo-600 mb-6 text-center">Welcome back</h1>
+    <!-- Toast -->
+    <p id="toast" class="hidden mb-4 text-center text-sm text-red-500 font-medium"></p>
+
+    <form onsubmit="login(event)" class="space-y-5">
+      <div>
+        <label class="block mb-1 text-sm font-medium">Email</label>
+        <input type="email" name="email" autocomplete="username"
+               class="w-full rounded-md border-0 ring-1 ring-gray-300 focus:ring-2 focus:ring-indigo-500 px-3 py-2" />
+      </div>
+
+      <div>
+        <label class="block mb-1 text-sm font-medium">Password</label>
+        <input type="password" name="password" autocomplete="current-password"
+               class="w-full rounded-md border-0 ring-1 ring-gray-300 focus:ring-2 focus:ring-indigo-500 px-3 py-2" />
+      </div>
+
+      <button type="submit"
+              class="w-full py-2.5 bg-indigo-600 text-white rounded-md hover:bg-indigo-700 transition">
+        Sign in
+      </button>
+    </form>
+
+    <p class="mt-6 text-xs text-gray-600 text-center">
+      New here?
+      <a href="signup.html" class="text-indigo-600 hover:underline">Create an account →</a>
+    </p>
+  </section>
+
+  <script src="js/auth.js"></script>
+</body>
+</html>

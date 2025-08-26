@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | Modern Auth</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-gray-50 min-h-screen font-sans">
+  <div class="flex flex-col min-h-screen">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between h-16">
+          <!-- Logo -->
+          <div class="flex items-center">
+            <svg class="h-8 w-8 text-indigo-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+            <span class="ml-2 text-xl font-semibold text-gray-900">ModernAuth</span>
+          </div>
+
+          <!-- Right side -->
+          <div class="flex items-center">
+            <!-- Avatar -->
+            <button class="max-w-xs bg-white flex items-center text-sm rounded-full focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+              <span class="sr-only">User menu</span>
+              <span class="inline-block h-8 w-8 rounded-full overflow-hidden bg-gray-100" aria-hidden="true">
+                <svg class="h-full w-full text-gray-400" fill="currentColor" viewBox="0 0 24 24">
+                  <path fill-rule="evenodd" d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 
+                  1.79-4 4 1.79 4 4 4zm0 2c-3.31 
+                  0-6 2.69-6 6h12c0-3.31-2.69-6-6-6z" clip-rule="evenodd"/>
+                </svg>
+              </span>
+            </button>
+
+            <!-- Logout -->
+            <button id="logoutButton"
+              class="ml-4 inline-flex items-center px-4 py-2 text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+              Logout
+            </button>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="flex-1">
+      <div class="max-w-7xl mx-auto py-6 sm:px-6 lg:px-8">
+        <div class="px-4 py-6 sm:px-0">
+          <div class="border-4 border-dashed border-gray-200 rounded-lg h-96 flex items-center justify-center">
+            <div class="text-center">
+              <svg class="mx-auto h-12 w-12 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 13h6m-3-3v6m5 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+              </svg>
+              <h3 class="mt-2 text-sm font-medium text-gray-900">Welcome to your dashboard</h3>
+              <p class="mt-1 text-sm text-gray-500" id="welcomeMessage">You're successfully logged in!</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const isAuthenticated = localStorage.getItem("isAuthenticated");
+      const userName = localStorage.getItem("userName");
+      const userEmail = localStorage.getItem("userEmail");
+
+      // Redirect if not authenticated
+      if (isAuthenticated !== "true") {
+        window.location.href = "index.html";
+      } else {
+        // Show name/email
+        const welcomeMessage = document.getElementById("welcomeMessage");
+        if (userName) {
+          welcomeMessage.textContent = `Welcome back, ${userName}!`;
+        } else if (userEmail) {
+          welcomeMessage.textContent = `Welcome back, ${userEmail}!`;
+        }
+      }
+
+      // Logout
+      document.getElementById("logoutButton").addEventListener("click", function () {
+        localStorage.removeItem("isAuthenticated");
+        localStorage.removeItem("userName");
+        localStorage.removeItem("userEmail");
+        window.location.href = "index.html";
+      });
+    });
+  </script>
+</body>
+</html>
